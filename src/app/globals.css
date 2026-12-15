@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #0A0A0C;
+  --color-surface: #111216;
+  --color-surface-elevated: #17191F;
+  --color-ink: #F3F1EA;
+  --color-ink-secondary: #B7B5AD;
+  --color-ink-muted: #8A8880;
+  --color-hairline: rgba(243, 241, 234, 0.14);
+  --color-hairline-strong: rgba(243, 241, 234, 0.28);
+  --color-signal: #C8FF2E;
+  --color-signal-dim: rgba(200, 255, 46, 0.12);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(6.5rem, 14vh, 12.5rem);
+}
+
+html {
+  background-color: #0A0A0C;
+  color: #F3F1EA;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) {
+    scroll-behavior: smooth;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  min-height: 100svh;
+  background-color: #0A0A0C;
+  color: #F3F1EA;
+  overflow-x: clip;
+  selection-background-color: #C8FF2E;
+}
+
+::selection {
+  background-color: #C8FF2E;
+  color: #0A0A0C;
+}
+
+/* Accessible focus rings (WCAG 2.4.7 & 1.4.11 >= 3:1 contrast) */
+:where(a:any-link, button, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #C8FF2E;
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility that surfaces skip links on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.65rem 1.1rem;
+  background-color: #C8FF2E;
+  color: #0A0A0C;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Editorial layout container */
+.editorial-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Section technical label with 36px hairline prefix (inspired by editorial print) */
+.editorial-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A8880;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-label::before {
+  content: "";
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.65;
+}
+
+/* Subtle architectural noise overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(243, 241, 234, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Native CSS Scroll-Driven Progress Indicator */
+#scroll-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    html:not(.motion-off) #scroll-progress {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Editorial Pill Button with rising liquid signal fill */
+.signal-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial);
+}
+
+.signal-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #C8FF2E;
+  transform: translateY(104%);
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .signal-pill::before {
+    transition:
+      transform 0.42s var(--ease-editorial),
+      border-radius 0.42s var(--ease-editorial);
+  }
+}
+
+.signal-pill:hover,
+.signal-pill:focus-visible {
+  color: #0A0A0C;
+  border-color: #C8FF2E;
+}
+
+.signal-pill:hover::before,
+.signal-pill:focus-visible::before {
+  transform: translateY(0%);
+  border-radius: 0;
+}
+
+/* Rolling text microinteraction */
+.roll-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.15;
+  vertical-align: bottom;
+}
+
+.roll-text-inner {
+  display: inline-block;
+  text-shadow: 0 1.25em 0 currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .roll-text-inner {
+    transition: transform 0.38s var(--ease-editorial);
+  }
+
+  html:not(.motion-off) :where(a, button, .group):hover .roll-text-inner,
+  html:not(.motion-off) :where(a, button):focus-visible .roll-text-inner {
+    transform: translateY(-1.25em);
+  }
+}
+
+/* Pulsing live production dot */
+@keyframes pulse-signal {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.live-dot {
+  background-color: #C8FF2E;
+  box-shadow: 0 0 12px rgba(200, 255, 46, 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-off) .live-dot {
+    animation: pulse-signal 2.4s ease-in-out infinite;
+  }
+}
+
+/* Top-layer native <dialog> entry & exit animations */
+dialog.editorial-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+dialog.editorial-dialog::backdrop {
+  background-color: rgba(10, 10, 12, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.editorial-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(10, 10, 12, 0.82);
+    backdrop-filter: blur(10px);
+
+    @starting-style {
+      background-color: rgba(10, 10, 12, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.editorial-dialog,
+  dialog.editorial-dialog::backdrop {
+    transition-duration: 0.08s;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html.motion-off ::view-transition-group(*),
+html.motion-off ::view-transition-old(*),
+html.motion-off ::view-transition-new(*) {
+  animation: none !important;
+}

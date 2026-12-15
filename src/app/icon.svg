@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#0A0A0C"/>
+  <rect x="1.5" y="1.5" width="61" height="61" stroke="#F3F1EA" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="10" y="42" fill="#F3F1EA" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" letter-spacing="-1.5">BC</text>
+  <circle cx="51" cy="38" r="4.5" fill="#C8FF2E"/>
+</svg>
